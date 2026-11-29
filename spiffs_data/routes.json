@@ -72,6 +72,24 @@
           "stop_zh": "荃灣聯仁街",
           "dest_en": "YAU TONG",
           "dest_zh": "油塘"
+        },
+        {
+          "operator": "KMB",
+          "route": "41M",
+          "stop_id": "E090C46182471309",
+          "stop_en": "WANG LUNG STREET TSUEN WAN",
+          "stop_zh": "荃灣橫龍街",
+          "dest_en": "TSUEN WAN STATION",
+          "dest_zh": "荃灣站"
+        },
+        {
+          "operator": "KMB",
+          "route": "42M",
+          "stop_id": "E090C46182471309",
+          "stop_en": "WANG LUNG STREET TSUEN WAN",
+          "stop_zh": "荃灣橫龍街",
+          "dest_en": "TSUEN WAN (DISCOVERY PARK)",
+          "dest_zh": "荃灣(愉景新城)"
         }
       ]
     }

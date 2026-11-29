@@ -146,7 +146,8 @@ h1 {
   align-items: center;
 }
 
-/* Col 1 — route number (fixed ~48px, bold, 24px, left-aligned) */
+/* Col 1 — route number (fixed 60px, bold, 29px, left-aligned, centred).
+   Reverted to a single line: the operator chip now lives in Col 2. */
 .route-col-route {
   width: 60px;
   min-width: 60px;
@@ -161,6 +162,7 @@ h1 {
   font-weight: bold;
   letter-spacing: -0.5px;
   line-height: 1;
+  white-space: nowrap;
 }
 
 /* Col 2 — destination + bus-stop stacked (elastic) */
@@ -181,6 +183,16 @@ h1 {
   white-space: nowrap;
   overflow: hidden;
 }
+/* Bus-stop line — operator chip leading, then the stop name.
+   Gap between chip and name: 8px. Chip is vertically centred on the stop
+   text; its left edge aligns with the destination line's left edge. */
+.route-col-info .rt-stop-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 2px;
+}
 .route-col-info .rt-stop {
   font-size: 20px;
   font-weight: normal;
@@ -188,7 +200,22 @@ h1 {
   letter-spacing: 0;
   white-space: nowrap;
   overflow: hidden;
-  margin-top: 2px;
+}
+/* Operator chip — "KMB" or "Citybus", fit-to-content, 1px frame.
+   Suggested padding: 2px vertical / 3px horizontal inside the frame,
+   so the chip is 18px tall overall: 12 + 2x2 padding + 2x1 frame.
+   Deliberate exception to design.md §6 (2px min stroke; no box borders
+   in data rows) — the frame is 1px and the label is boxed on purpose. */
+.route-col-info .rt-op {
+  display: inline-block;
+  border: 1px solid #000;
+  padding: 2px 3px;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Col 3 — three ETA values (fixed ~120px, right-aligned, spaced) */
@@ -282,7 +309,7 @@ h1 {
 <body>
 
 <h1>hk-bus-eta-rlcd &middot; design.md &sect;3 Layout</h1>
-<p class="subtitle">400&thinsp;&times;&thinsp;300&thinsp;px &middot; 1-bit monochrome &middot; ST7305 &middot; 3 routes &middot; header with date + temp &amp; humidity + 28px time &middot; zh-HK CJK text</p>
+<p class="subtitle">400&thinsp;&times;&thinsp;300&thinsp;px &middot; 1-bit monochrome &middot; ST7305 &middot; 3 routes &middot; header with date + temp &amp; humidity + 28px time &middot; zh-HK CJK text<br>Col 2 leads the bus-stop line with a boxed operator chip (&ldquo;KMB&rdquo; / &ldquo;Citybus&rdquo;) &mdash; 12px glyphs, 1px frame, 2px&thinsp;/&thinsp;3px padding, 8px gap, fit-to-content</p>
 
 <div class="viewer">
   <div>
@@ -303,10 +330,19 @@ h1 {
   <span class="set-label" id="setLabel">3 routes, 1 with "--"</span>
 </div>
 
+<p class="subtitle" style="margin-top:20px;margin-bottom:0;max-width:760px;">
+  <strong>Design note &mdash; deliberate exception to design.md &sect;6.</strong>
+  The operator chip is a 1px boxed element inside a data row. &sect;6 forbids box borders in data rows
+  (&ldquo;no box borders, no vertical gridlines&rdquo;) and sets a 2px minimum stroke for standalone lines.
+  Both are knowingly overridden here per request. Everything else is unchanged: Col 1 is back to the
+  route number alone (no vertical shift), and the chip leads the bus-stop line in Col 2, vertically
+  centred on the stop text with an 8px gap before the name.
+</p>
+
 <script>
 const dataSets = {
   1: {
-    label: '3 routes, 1 with "--" (matches routes.json)',
+    label: '3 routes, 1 with "--" (matches routes.json — KMB, KMB, Citybus)',
     date: ' 9 Aug (Sun)',
     time: '14:32',
     temp: '28°C',
@@ -314,13 +350,13 @@ const dataSets = {
     updated: '14:32:00',
     battery: 72,
     routes: [
-      { num: '30X',  dest: '黃埔花園', stop: '楊屋道街市', e1: '3',  e2: '12', e3: '25' },
-      { num: '238X', dest: '中港碼頭', stop: '龍德街',     e1: '8',  e2: '19', e3: '34' },
-      { num: '930X', dest: '銅鑼灣',   stop: '聯仁街',     e1: '--', e2: '--', e3: '--' }
+      { num: '30X',  op: 'KMB',     dest: '黃埔花園', stop: '楊屋道街市', e1: '3',  e2: '12', e3: '25' },
+      { num: '238X', op: 'KMB',     dest: '中港碼頭', stop: '龍德街',     e1: '8',  e2: '19', e3: '34' },
+      { num: '930X', op: 'Citybus', dest: '銅鑼灣',   stop: '聯仁街',     e1: '--', e2: '--', e3: '--' }
     ]
   },
   2: {
-    label: 'font-shrink stress test (long zh-HK strings)',
+    label: 'Col 2 width stress: all Citybus, longest zh-HK stop names',
     date: '30 Sep (Wed)',
     time: '15:07',
     temp: '31°C',
@@ -328,13 +364,13 @@ const dataSets = {
     updated: '15:07:22',
     battery: 100,
     routes: [
-      { num: '2',   dest: '中環碼頭',           stop: '中環五號碼頭',   e1: '5',  e2: '15', e3: '28' },
-      { num: '5B',  dest: '堅尼地城海旁',       stop: '堅尼地城',       e1: '10', e2: '22', e3: '40' },
-      { num: '23',  dest: '西營盤',             stop: '西營盤',         e1: '1',  e2: '7',  e3: '18' }
+      { num: '2',   op: 'Citybus', dest: '中環碼頭',       stop: '中環五號碼頭', e1: '5',  e2: '15', e3: '28' },
+      { num: '5B',  op: 'Citybus', dest: '堅尼地城海旁',   stop: '堅尼地城',     e1: '10', e2: '22', e3: '40' },
+      { num: '23',  op: 'Citybus', dest: '西營盤',         stop: '西營盤',       e1: '1',  e2: '7',  e3: '18' }
     ]
   },
   3: {
-    label: 'all live ETAs, 1-digit battery (pad test)',
+    label: 'mixed operators, all live ETAs, 1-digit battery (pad test)',
     date: ' 1 Oct (Thu)',
     time: '18:45',
     temp: '26°C',
@@ -342,9 +378,9 @@ const dataSets = {
     updated: '18:45:10',
     battery: 9,
     routes: [
-      { num: '1',   dest: '中環',         stop: '中環碼頭',           e1: '2',  e2: '9',  e3: '15' },
-      { num: '101', dest: '堅尼地城',     stop: '堅尼地城',           e1: '7',  e2: '18', e3: '30' },
-      { num: '296X',dest: '康城站',       stop: '將軍澳工業邨',       e1: '4',  e2: '11', e3: '22' }
+      { num: '1',   op: 'Citybus', dest: '中環',       stop: '中環碼頭',       e1: '2',  e2: '9',  e3: '15' },
+      { num: '101', op: 'KMB',     dest: '堅尼地城',   stop: '堅尼地城',       e1: '7',  e2: '18', e3: '30' },
+      { num: '296X',op: 'KMB',     dest: '康城站',     stop: '將軍澳工業邨',   e1: '4',  e2: '11', e3: '22' }
     ]
   }
 };
@@ -371,7 +407,10 @@ function buildMockup(d) {
     html += '<div class="route-col-route"><span class="rt-num">' + r.num + '</span></div>';
     html += '<div class="route-col-info">';
     html += '<div class="rt-dest"><span style="font-size:20px;">往</span> ' + r.dest + '</div>';
-    html += '<div class="rt-stop">' + r.stop + '</div>';
+    html += '<div class="rt-stop-line">';
+    if (r.op) html += '<span class="rt-op">' + r.op + '</span>';
+    html += '<span class="rt-stop">' + r.stop + '</span>';
+    html += '</div>';
     html += '</div>';
     html += '<div class="route-col-eta">';
     html += '<div class="eta-row">';
