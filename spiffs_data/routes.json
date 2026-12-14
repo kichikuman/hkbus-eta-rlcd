@@ -22,12 +22,12 @@
         },
         {
           "operator": "CTB",
-          "route": "930X",
-          "stop_id": "003449",
-          "stop_en": "Luen Yan Street",
-          "stop_zh": "聯仁街",
-          "dest_en": "Causeway Bay (Moreton Terrace)",
-          "dest_zh": "銅鑼灣"
+          "route": "933",
+          "stop_id": "003417",
+          "stop_en": "Ma Tau Pa Road",
+          "stop_zh": "馬頭壩道",
+          "dest_en": "Sai Wan Ho",
+          "dest_zh": "西灣河"
         }
       ]
     },
@@ -74,13 +74,13 @@
           "dest_zh": "油塘"
         },
         {
-          "operator": "KMB",
-          "route": "41M",
-          "stop_id": "E090C46182471309",
-          "stop_en": "WANG LUNG STREET TSUEN WAN",
-          "stop_zh": "荃灣橫龍街",
-          "dest_en": "TSUEN WAN STATION",
-          "dest_zh": "荃灣站"
+          "operator": "CTB",
+          "route": "930X",
+          "stop_id": "003449",
+          "stop_en": "Luen Yan Street",
+          "stop_zh": "聯仁街",
+          "dest_en": "Causeway Bay (Moreton Terrace)",
+          "dest_zh": "銅鑼灣"
         },
         {
           "operator": "KMB",
